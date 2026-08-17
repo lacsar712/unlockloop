@@ -8,9 +8,9 @@ type Store struct {
 }
 
 func (s *Store) AddAll(vs []int) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	for _, v := range vs {
-		s.mu.Lock()
-		defer s.mu.Unlock()
 		s.n += v
 	}
 }
